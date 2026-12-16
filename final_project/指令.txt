@@ -1,0 +1,4 @@
+cd C:\Users\m306\Documents\GitHub\115-1-Java\final_project\src
+
+javac -encoding UTF-8 *.java
+java Main
