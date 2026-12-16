@@ -1,0 +1,146 @@
+@startuml
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+skinparam defaultFontName "Microsoft JhengHei"
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam classBorderColor #555555
+skinparam backgroundColor #FFFFFF
+skinparam noteBackgroundColor #FFFBEA
+skinparam noteBorderColor #B39B4D
+hide circle
+hide empty members
+title 酒吧點單結帳系統｜類別圖 v1.4
+
+abstract class Item <<abstract>> {
+  - code : String
+  - name : String
+  - price : int
+  + Item(code : String, name : String, price : int)
+  + getCode() : String
+  + getName() : String
+  + getPrice() : int
+  + {abstract} isDiscountable() : boolean
+}
+
+class Cocktail {
+  + Cocktail(code : String, name : String, price : int)
+  + isDiscountable() : boolean
+}
+
+class Hookah {
+  + Hookah(code : String, name : String, price : int)
+  + isDiscountable() : boolean
+}
+
+class Customer {
+  - name : String
+  - type : String
+  + Customer(name : String, type : String)
+  + getName() : String
+  + getType() : String
+  + getDiscountPercent() : int
+}
+
+class BarTable {
+  - MIN_PER_PERSON : int = 400
+  - id : String
+  - customer : Customer
+  - people : int
+  - cocktailTotal : int
+  - hookahTotal : int
+  - quantityTotal : int
+  - openOrder : int
+  + BarTable(id : String)
+  + isOpen() : boolean
+  + open(customer : Customer, people : int, openOrder : int) : void
+  + addOrder(item : Item, quantity : int) : void
+  + getSubtotal() : int
+  + getDiscountedTotal() : int
+  + getMinimumCharge() : int
+  + clear() : void
+  + toLine() : String
+}
+
+class BarSystem {
+  - tables : BarTable[]
+  - openCount : int
+  + BarSystem()
+  + openTable(id : String, customer : Customer, people : int) : String
+  + order(id : String, item : Item, quantity : int) : String
+  + checkout(id : String) : String
+  + queryAll() : String
+  + queryTable(id : String) : String
+  - findTable(id : String) : BarTable
+}
+
+class BarFrame {
+  - bar : BarSystem
+  - states : Map<String, TableState>
+  - records : ArrayList<String>
+  + BarFrame()
+  - openTable() : void
+  - orderItem(item : Item) : void
+  - checkout() : void
+  - switchView(viewName : String, title : String) : void
+}
+
+class TableState {
+  ~ open : boolean
+  ~ customerName : String
+  ~ customerType : String
+  ~ people : int
+  ~ subtotal : int
+  ~ quantity : int
+}
+
+class Main {
+  + main(args : String[]) : void
+}
+
+class AcceptanceCheck {
+  + main(args : String[]) : void
+  - ac11() : boolean
+  - ac12() : boolean
+  - ac13() : boolean
+  - ac21() : boolean
+  - ac22() : boolean
+  - ac23() : boolean
+  - ac24() : boolean
+  - ac31() : boolean
+  - ac32() : boolean
+  - ac33() : boolean
+}
+
+Item <|-- Cocktail
+Item <|-- Hookah
+BarSystem *--> "4" BarTable : tables
+BarTable --> "0..1" Customer : customer
+BarTable ..> Item : addOrder()
+BarTable ..> Customer : discount
+BarFrame --> BarSystem : bar
+BarFrame *--> "4" TableState : states
+BarFrame ..> Item : menu items
+Main ..> BarFrame : launches
+AcceptanceCheck ..> BarSystem : verifies
+
+note right of Item
+  調酒可依客人身分折扣；
+  水煙固定原價。
+end note
+
+note bottom of BarTable
+  保存單桌消費狀態並計算折扣、
+  原價小計與每人 400 元低消。
+end note
+
+note right of BarSystem
+  管理固定四桌；
+  被拒絕的操作不應改變桌況。
+end note
+
+note bottom of BarFrame
+  Swing 操作介面。酒單與紀錄
+  僅存在記憶體，程式關閉後不保存。
+end note
+@enduml

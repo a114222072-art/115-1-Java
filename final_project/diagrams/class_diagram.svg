@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1280" viewBox="0 0 1800 1280" role="img" aria-labelledby="title description">
+  <title id="title">酒吧點單結帳系統 UML 類別圖 v1.4</title>
+  <desc id="description">顯示酒吧系統的 Item、Cocktail、Hookah、Customer、BarTable、BarSystem、BarFrame、Main 與 AcceptanceCheck 類別及其關聯。</desc>
+  <defs>
+    <marker id="inheritance" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="strokeWidth">
+      <path d="M1,1 L12,7 L1,13 Z" fill="#fffdf8" stroke="#52566a" stroke-width="1.5"/>
+    </marker>
+    <marker id="association" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M1,1 L10,6 L1,11" fill="none" stroke="#52566a" stroke-width="1.6"/>
+    </marker>
+    <marker id="composition" markerWidth="16" markerHeight="16" refX="2" refY="8" orient="auto" markerUnits="strokeWidth">
+      <path d="M2,8 L9,2 L16,8 L9,14 Z" fill="#52566a" stroke="#52566a" stroke-width="1"/>
+    </marker>
+    <style>
+      text { font-family: "Microsoft JhengHei", "Noto Sans CJK TC", sans-serif; fill: #25283a; }
+      .title { font-size: 30px; font-weight: 700; }
+      .subtitle { font-size: 14px; fill: #65697a; }
+      .box { fill: #fffdf8; stroke: #505568; stroke-width: 1.7; rx: 12; }
+      .head { fill: #e9edf5; }
+      .head-domain { fill: #dce8f4; }
+      .head-ui { fill: #f5e8ce; }
+      .head-test { fill: #e4efe5; }
+      .class-name { font-size: 21px; font-weight: 700; }
+      .stereotype { font-size: 13px; font-style: italic; fill: #666b7c; }
+      .member { font-size: 15px; }
+      .small { font-size: 13px; fill: #555b6d; }
+      .divider { stroke: #aab0bd; stroke-width: 1; }
+      .edge { fill: none; stroke: #52566a; stroke-width: 2; }
+      .dependency { fill: none; stroke: #70768a; stroke-width: 1.8; stroke-dasharray: 8 6; }
+      .edge-label { font-size: 13px; font-weight: 600; fill: #565c70; }
+      .note { fill: #fff8df; stroke: #c6ad5c; stroke-width: 1.4; rx: 8; }
+      .note-text { font-size: 14px; fill: #494536; }
+      .legend { font-size: 13px; fill: #5b6071; }
+    </style>
+  </defs>
+
+  <rect width="1800" height="1280" fill="#f7f5ef"/>
+  <text x="900" y="48" text-anchor="middle" class="title">酒吧點單結帳系統｜UML 類別圖 v1.4</text>
+  <text x="900" y="76" text-anchor="middle" class="subtitle">依目前 Java 原始碼整理｜實線表示關聯／組合，虛線表示使用相依，空心三角形表示繼承</text>
+
+  <!-- Inheritance and domain associations -->
+  <path class="edge" marker-end="url(#inheritance)" d="M320 390 V350 H790 V330"/>
+  <path class="edge" marker-end="url(#inheritance)" d="M1480 390 V350 H1010 V330"/>
+  <path class="edge" marker-end="url(#association)" d="M600 730 V650 H900 V580"/>
+  <text x="690" y="638" class="edge-label">customer 0..1</text>
+  <path class="dependency" marker-end="url(#association)" d="M130 770 H65 V350 H740 V330"/>
+  <text x="72" y="612" class="edge-label" transform="rotate(-90 72 612)">addOrder(Item)</text>
+  <path class="edge" marker-start="url(#composition)" d="M820 880 H680"/>
+  <text x="710" y="864" text-anchor="middle" class="edge-label">tables [4]</text>
+  <path class="edge" marker-end="url(#association)" d="M1290 850 H1380"/>
+  <text x="1335" y="834" text-anchor="middle" class="edge-label">bar</text>
+  <path class="edge" marker-start="url(#composition)" d="M1560 1020 V1050"/>
+  <text x="1575" y="1043" class="edge-label">states [4]</text>
+  <path class="dependency" marker-end="url(#association)" d="M1055 1130 V1080 V1010"/>
+  <text x="1067" y="1080" class="edge-label">驗收</text>
+  <path class="dependency" marker-end="url(#association)" d="M430 1175 H470 V1090 H1360 V1020 H1380"/>
+  <text x="800" y="1080" class="edge-label">啟動介面</text>
+
+  <!-- Item -->
+  <g>
+    <rect class="box" x="690" y="110" width="420" height="220"/>
+    <path class="head head-domain" d="M702 110 H1098 Q1110 110 1110 122 V158 H690 V122 Q690 110 702 110 Z"/>
+    <text x="900" y="133" text-anchor="middle" class="stereotype">&lt;&lt;abstract&gt;&gt;</text>
+    <text x="900" y="154" text-anchor="middle" class="class-name">Item</text>
+    <line class="divider" x1="690" y1="158" x2="1110" y2="158"/>
+    <text x="710" y="184" class="member">- code : String</text>
+    <text x="710" y="207" class="member">- name : String</text>
+    <text x="710" y="230" class="member">- price : int</text>
+    <line class="divider" x1="690" y1="241" x2="1110" y2="241"/>
+    <text x="710" y="265" class="member">+ getCode() : String</text>
+    <text x="710" y="287" class="member">+ getPrice() : int</text>
+    <text x="710" y="311" class="member">+ isDiscountable() : boolean</text>
+  </g>
+
+  <!-- Cocktail -->
+  <g>
+    <rect class="box" x="130" y="390" width="380" height="150"/>
+    <path class="head head-domain" d="M142 390 H498 Q510 390 510 402 V437 H130 V402 Q130 390 142 390 Z"/>
+    <text x="320" y="421" text-anchor="middle" class="class-name">Cocktail</text>
+    <line class="divider" x1="130" y1="437" x2="510" y2="437"/>
+    <text x="150" y="466" class="member">繼承 Item 的品項資料</text>
+    <line class="divider" x1="130" y1="480" x2="510" y2="480"/>
+    <text x="150" y="508" class="member">+ isDiscountable() : boolean</text>
+  </g>
+
+  <!-- Customer -->
+  <g>
+    <rect class="box" x="710" y="390" width="380" height="190"/>
+    <path class="head head-domain" d="M722 390 H1078 Q1090 390 1090 402 V437 H710 V402 Q710 390 722 390 Z"/>
+    <text x="900" y="421" text-anchor="middle" class="class-name">Customer</text>
+    <line class="divider" x1="710" y1="437" x2="1090" y2="437"/>
+    <text x="730" y="466" class="member">- name : String</text>
+    <text x="730" y="489" class="member">- type : String</text>
+    <line class="divider" x1="710" y1="501" x2="1090" y2="501"/>
+    <text x="730" y="529" class="member">+ getName() : String</text>
+    <text x="730" y="553" class="member">+ getDiscountPercent() : int</text>
+  </g>
+
+  <!-- Hookah -->
+  <g>
+    <rect class="box" x="1290" y="390" width="380" height="150"/>
+    <path class="head head-domain" d="M1302 390 H1658 Q1670 390 1670 402 V437 H1290 V402 Q1290 390 1302 390 Z"/>
+    <text x="1480" y="421" text-anchor="middle" class="class-name">Hookah</text>
+    <line class="divider" x1="1290" y1="437" x2="1670" y2="437"/>
+    <text x="1310" y="466" class="member">繼承 Item 的品項資料</text>
+    <line class="divider" x1="1290" y1="480" x2="1670" y2="480"/>
+    <text x="1310" y="508" class="member">+ isDiscountable() : boolean</text>
+  </g>
+
+  <!-- BarTable -->
+  <g>
+    <rect class="box" x="130" y="730" width="550" height="330"/>
+    <path class="head head-domain" d="M142 730 H668 Q680 730 680 742 V777 H130 V742 Q130 730 142 730 Z"/>
+    <text x="405" y="761" text-anchor="middle" class="class-name">BarTable</text>
+    <line class="divider" x1="130" y1="777" x2="680" y2="777"/>
+    <text x="150" y="805" class="member">- id : String</text>
+    <text x="150" y="827" class="member">- customer : Customer</text>
+    <text x="150" y="849" class="member">- people : int</text>
+    <text x="150" y="871" class="member">- cocktailTotal : int</text>
+    <text x="150" y="893" class="member">- hookahTotal : int</text>
+    <text x="150" y="915" class="member">- quantityTotal : int</text>
+    <line class="divider" x1="130" y1="928" x2="680" y2="928"/>
+    <text x="150" y="954" class="member">+ open(customer, people, openOrder) : void</text>
+    <text x="150" y="977" class="member">+ addOrder(item, quantity) : void</text>
+    <text x="150" y="1000" class="member">+ getSubtotal() : int</text>
+    <text x="150" y="1023" class="member">+ getDiscountedTotal() / getMinimumCharge()</text>
+    <text x="150" y="1047" class="member">+ clear() / toLine()</text>
+  </g>
+
+  <!-- BarSystem -->
+  <g>
+    <rect class="box" x="820" y="730" width="470" height="280"/>
+    <path class="head head-domain" d="M832 730 H1278 Q1290 730 1290 742 V777 H820 V742 Q820 730 832 730 Z"/>
+    <text x="1055" y="761" text-anchor="middle" class="class-name">BarSystem</text>
+    <line class="divider" x1="820" y1="777" x2="1290" y2="777"/>
+    <text x="840" y="807" class="member">- tables : BarTable[4]</text>
+    <text x="840" y="831" class="member">- openCount : int</text>
+    <line class="divider" x1="820" y1="844" x2="1290" y2="844"/>
+    <text x="840" y="874" class="member">+ openTable(id, customer, people) : String</text>
+    <text x="840" y="899" class="member">+ order(id, item, quantity) : String</text>
+    <text x="840" y="924" class="member">+ checkout(id) : String</text>
+    <text x="840" y="949" class="member">+ queryAll() / queryTable(id) : String</text>
+    <line class="divider" x1="820" y1="965" x2="1290" y2="965"/>
+    <text x="840" y="990" class="small">營業規則與桌次資料管理</text>
+  </g>
+
+  <!-- BarFrame -->
+  <g>
+    <rect class="box" x="1380" y="730" width="360" height="290"/>
+    <path class="head head-ui" d="M1392 730 H1728 Q1740 730 1740 742 V777 H1380 V742 Q1380 730 1392 730 Z"/>
+    <text x="1560" y="761" text-anchor="middle" class="class-name">BarFrame</text>
+    <line class="divider" x1="1380" y1="777" x2="1740" y2="777"/>
+    <text x="1400" y="807" class="member">- bar : BarSystem</text>
+    <text x="1400" y="831" class="member">- states : Map&lt;String, TableState&gt;</text>
+    <text x="1400" y="855" class="member">- records : ArrayList&lt;String&gt;</text>
+    <line class="divider" x1="1380" y1="868" x2="1740" y2="868"/>
+    <text x="1400" y="897" class="member">- openTable() : void</text>
+    <text x="1400" y="921" class="member">- orderItem(item) : void</text>
+    <text x="1400" y="945" class="member">- checkout() : void</text>
+    <text x="1400" y="969" class="member">- switchView(...) : void</text>
+    <line class="divider" x1="1380" y1="983" x2="1740" y2="983"/>
+    <text x="1400" y="1007" class="small">Swing 圖形操作介面</text>
+  </g>
+
+  <!-- Main -->
+  <g>
+    <rect class="box" x="130" y="1120" width="300" height="100"/>
+    <path class="head head-ui" d="M142 1120 H418 Q430 1120 430 1132 V1154 H130 V1132 Q130 1120 142 1120 Z"/>
+    <text x="280" y="1145" text-anchor="middle" class="class-name">Main</text>
+    <line class="divider" x1="130" y1="1154" x2="430" y2="1154"/>
+    <text x="150" y="1185" class="member">+ main(args) : void</text>
+    <text x="150" y="1208" class="small">啟動 BarFrame</text>
+  </g>
+
+  <!-- AcceptanceCheck -->
+  <g>
+    <rect class="box" x="820" y="1120" width="470" height="100"/>
+    <path class="head head-test" d="M832 1120 H1278 Q1290 1120 1290 1132 V1154 H820 V1132 Q820 1120 832 1120 Z"/>
+    <text x="1055" y="1145" text-anchor="middle" class="class-name">AcceptanceCheck</text>
+    <line class="divider" x1="820" y1="1154" x2="1290" y2="1154"/>
+    <text x="840" y="1185" class="member">+ main(args) : void</text>
+    <text x="840" y="1208" class="small">執行 AC-1.1 ～ AC-3.3，共 10 條驗收</text>
+  </g>
+
+  <!-- TableState -->
+  <g>
+    <rect class="box" x="1380" y="1050" width="360" height="170"/>
+    <path class="head head-ui" d="M1392 1050 H1728 Q1740 1050 1740 1062 V1085 H1380 V1062 Q1380 1050 1392 1050 Z"/>
+    <text x="1560" y="1076" text-anchor="middle" class="class-name">TableState</text>
+    <line class="divider" x1="1380" y1="1085" x2="1740" y2="1085"/>
+    <text x="1400" y="1112" class="member">~ open : boolean</text>
+    <text x="1400" y="1135" class="member">~ customerName / customerType : String</text>
+    <text x="1400" y="1158" class="member">~ people / subtotal / quantity : int</text>
+    <text x="1400" y="1196" class="small">BarFrame 的畫面桌況狀態</text>
+  </g>
+
+  <rect class="note" x="1370" y="120" width="370" height="165"/>
+  <text x="1390" y="151" class="note-text">品項折扣規則</text>
+  <text x="1390" y="181" class="note-text">• Cocktail：依客人身分折扣</text>
+  <text x="1390" y="208" class="note-text">• Hookah：不打折，維持原價</text>
+  <text x="1390" y="247" class="note-text">BarTable 負責計算折扣與低消</text>
+  <text x="1390" y="271" class="note-text">每人低消 400 元</text>
+
+  <text x="40" y="1255" class="legend">實線：關聯／組合　　虛線：使用相依　　空心三角形：繼承　　菱形端：擁有／組合</text>
+  <text x="1760" y="1255" text-anchor="end" class="legend">依據專案 Java 類別繪製</text>
+</svg>
