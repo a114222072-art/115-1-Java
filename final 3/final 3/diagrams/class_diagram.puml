@@ -1,0 +1,140 @@
+@startuml
+' 酒吧點單結帳系統｜類別圖（spec v2.2 第 5 節）
+skinparam defaultFontName "Noto Sans CJK TC"
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+hide empty members
+
+class BarSystem {
+  - {static} MINIMUM_PER_PERSON : int = 400
+  - tableIds : ArrayList<String>
+  - menu : ArrayList<MenuItem>
+  - openTables : ArrayList<Table>
+  - records : ArrayList<String>
+  + addTable(tableId : String)
+  + addMenuItem(item : MenuItem)
+  + openTable(customer : Customer, people : int, tableId : String) : BarResult
+  + order(tableId : String, itemCode : String, quantity : int) : BarResult
+  + checkout(tableId : String) : BarResult
+  + tableReport() : ArrayList<String>
+  + tableReport(tableId : String) : ArrayList<String>
+  + printTables()
+  + printTables(tableId : String)
+  + menuReport() : ArrayList<String>
+  + printMenu()
+  + recordReport() : ArrayList<String>
+  + clearRecords()
+  + printRecords()
+  - addRecord(message : String)
+}
+
+abstract class MenuItem {
+  - code : String
+  - name : String
+  - price : int
+  - description : String
+  + getDescription() : String
+  + {abstract} getKindName() : String
+  + chargeFor(quantity : int, customer : Customer) : int
+}
+
+class Cocktail {
+  + getKindName() : String
+}
+
+class Food {
+  + getKindName() : String
+  + chargeFor(quantity : int, customer : Customer) : int
+}
+
+interface Customer {
+  + getName() : String
+  + getTypeName() : String
+  + getPricePercent() : int
+}
+
+class RegularCustomer {
+  - name : String
+}
+class MemberCustomer {
+  - name : String
+}
+class VipCustomer {
+  - name : String
+}
+
+class Table {
+  - tableId : String
+  - customer : Customer
+  - people : int
+  - orders : ArrayList<OrderLine>
+  + addOrder(item : MenuItem, quantity : int)
+  + getOriginalSubtotal() : int
+  + getTotalQuantity() : int
+  + getChargedTotal() : int
+}
+
+class OrderLine {
+  - item : MenuItem
+  - quantity : int
+  + getOriginalAmount() : int
+  + getChargedAmount(customer : Customer) : int
+}
+
+class BarResult {
+  - success : boolean
+  - message : String
+  - amount : int
+}
+
+class MenuData {
+  + {static} addAllTo(system : BarSystem)
+}
+
+class Main {
+  + {static} main(args : String[])
+}
+
+class BarApp {
+  + {static} main(args : String[])
+  - {static} openTable(system : BarSystem, input : Scanner)
+  - {static} order(system : BarSystem, input : Scanner)
+  - {static} createCustomer(name : String, type : int) : Customer
+}
+
+class AcceptanceCheck {
+  + {static} main(args : String[])
+}
+
+MenuItem <|-- Cocktail
+MenuItem <|-- Food
+Customer <|.. RegularCustomer
+Customer <|.. MemberCustomer
+Customer <|.. VipCustomer
+
+BarSystem "1" o-- "*" MenuItem : menu
+BarSystem "1" *-- "*" Table : openTables
+Table "1" *-- "*" OrderLine : orders
+Table --> Customer
+OrderLine --> MenuItem
+BarSystem ..> BarResult : 回傳
+MenuData ..> MenuItem : 建立 16 項
+Main ..> BarSystem : 展示
+Main ..> MenuData
+BarApp ..> BarSystem : 現場操作
+BarApp ..> MenuData
+BarApp ..> Customer : 建立
+AcceptanceCheck ..> BarSystem : 驗收
+AcceptanceCheck ..> MenuData
+
+note right of Food
+  覆寫 chargeFor：
+  餐點一律原價（R1）
+end note
+
+note bottom of BarSystem
+  tableReport() / tableReport(String)
+  printTables() / printTables(String)
+  是過載（第 10 週）
+end note
+@enduml
