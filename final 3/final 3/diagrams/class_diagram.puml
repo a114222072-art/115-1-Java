@@ -1,5 +1,5 @@
 @startuml
-' 酒吧點單結帳系統｜類別圖（spec v2.2 第 5 節）
+' 酒吧點單結帳系統｜類別圖（spec v2.3 第 5 節）
 skinparam defaultFontName "Noto Sans CJK TC"
 skinparam classAttributeIconSize 0
 skinparam shadowing false
@@ -13,6 +13,9 @@ class BarSystem {
   - records : ArrayList<String>
   + addTable(tableId : String)
   + addMenuItem(item : MenuItem)
+  + getMenuItems() : ArrayList<MenuItem>
+  + isOpen(tableId : String) : boolean
+  + getTable(tableId : String) : Table
   + openTable(customer : Customer, people : int, tableId : String) : BarResult
   + order(tableId : String, itemCode : String, quantity : int) : BarResult
   + checkout(tableId : String) : BarResult
@@ -95,6 +98,20 @@ class Main {
   + {static} main(args : String[])
 }
 
+class BarFrame extends JFrame {
+  - bar : BarSystem
+  - tableIds : String[]
+  - selectedTable : String
+  + BarFrame()
+  - createMain() : JPanel
+  - createFullMenuPanel() : JPanel
+  - createRecordPanel() : JPanel
+  - openTable()
+  - orderItem(item : MenuItem)
+  - checkout()
+  - queryTable()
+}
+
 class BarApp {
   + {static} main(args : String[])
   - {static} openTable(system : BarSystem, input : Scanner)
@@ -119,8 +136,13 @@ Table --> Customer
 OrderLine --> MenuItem
 BarSystem ..> BarResult : 回傳
 MenuData ..> MenuItem : 建立 16 項
-Main ..> BarSystem : 展示
-Main ..> MenuData
+MenuData ..> BarSystem : 加入酒單
+Main ..> BarFrame : 啟動 Swing
+BarFrame *-- BarSystem : 營運資料
+BarFrame ..> MenuData : 載入酒單
+BarFrame ..> Customer : 建立客人
+BarFrame ..> MenuItem : 顯示／點選
+BarFrame ..> BarResult : 顯示操作結果
 BarApp ..> BarSystem : 現場操作
 BarApp ..> MenuData
 BarApp ..> Customer : 建立
